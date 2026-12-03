@@ -4,16 +4,14 @@
 
 This document is a **reference compilation** of Unity's official guidance on Unity project
 file/folder structure, plus community conventions on topics where Unity declines to prescribe.
-It is adapted for **redux-unity**, which is delivered as a set of UPM (Unity Package Manager)
-packages housed under `src/CoreSDK.Redux.*/` in this repository.
 
 **Unity-official sources are authoritative; community sources are supplementary** and are flagged
 as such throughout. Where the community is genuinely split, both positions are presented without
 picking a side.
 
 This document does not prescribe a project structure — it summarises *what is known* about Unity
-project structure so the redux-unity layout can be reasoned about against Unity's rules and
-common community practice.
+project structure so any project or UPM package layout can be reasoned about against Unity's rules
+and common community practice.
 
 Primary Unity sources:
 - [Reserved folder name reference](https://docs.unity3d.com/Manual/SpecialFolders.html) (verified verbatim where quoted)
@@ -94,14 +92,6 @@ Unity treats both as project roots, but the rules differ.
 The Package Manager only scans the `Packages/` directory for packages — placing a UPM package
 under `Assets/` will not register it with the Package Manager. (Author note; not verbatim on the
 cited page.)
-
-### Redux-unity layout note
-
-Redux-unity packages live under `src/CoreSDK.Redux.*/` for development in this repository, but
-each one carries a `package.json` and a UPM-compatible folder layout (see §4) so it can be
-**consumed downstream as a UPM package** — either via a Git URL, a tarball, or a local-path
-manifest reference. The in-repo `src/CoreSDK.Redux.*/` location is a development convenience; the
-deliverable is the per-module UPM package.
 
 ---
 
@@ -255,10 +245,6 @@ Tradeoffs:
 Across all guides reviewed, the **only universal advice** is *"pick one early, document it, and
 don't reorganise mid-production."*
 
-Redux-unity is a code-only library and so the debate above mostly does not apply. Its layout is
-**module-based**: `src/CoreSDK.Redux.<Sub>/`, one folder per UPM package. This is the natural
-shape for a package collection and matches Unity's package-layout spec (§4).
-
 ### `_Project/` underscore-prefix root (community convention)
 
 Community style guides commonly recommend prefixing the project-owned content folder with `_`
@@ -271,10 +257,6 @@ exists because:
   imports.
 
 Trade-off: the underscore is non-standard and may surprise developers used to Unity templates.
-
-Redux-unity does not use this convention — it hosts package source under `src/CoreSDK.Redux.*/`,
-not a downstream game project with an `Assets/` root that would import from the Asset Store
-alongside project-owned content, so there is no top-level asset folder to prefix.
 
 ---
 
@@ -402,12 +384,6 @@ Community style guides commonly suggest one of:
 
 Either works; the requirement is that the project-owned root and the third-party bucket be
 disjoint.
-
-Redux-unity is itself the kind of package that a downstream Unity project would treat as
-third-party. As a deliverable, it must therefore obey the same rules it would impose: every
-asset under `src/CoreSDK.Redux.*/` is internal to that package, and downstream consumers
-should never need to edit those files in place (and would lose their edits on package re-import
-if they did).
 
 ---
 
