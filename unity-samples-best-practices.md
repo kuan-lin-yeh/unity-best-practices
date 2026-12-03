@@ -10,7 +10,7 @@ one asmdef per sample, committing `.meta` files, the IMGUI-driver / shared-RPG-v
 style, the sample-compile rot gate, and the per-sample README structure — are out of scope
 here; see [§6](#6-what-this-doc-does-not-cover) for the cross-links. For where `Samples~/`
 sits in the wider package and asset layout, see
-[`unity-project-structure.md`](unity-project-structure.md) §1, §4, §8 and [`unity-project-structure.md`](unity-project-structure.md) §1.
+[`unity-project-structure.md`](unity-project-structure.md) §1, §4, §8.
 
 > Quotes below are reproduced from the linked official pages and attributed to their source.
 > They were fetched and verified against the live pages on 2026-06-15. Deep doc URLs drift —
