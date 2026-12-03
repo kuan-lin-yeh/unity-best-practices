@@ -67,12 +67,12 @@ Run after any migration to confirm zero broken MonoBehaviour references:
 ```bash
 # 1. Collect all MonoBehaviour script GUIDs referenced in prefabs, scenes, and assets
 grep -roh "fileID: 11500000, guid: [a-f0-9]\{32\}, type: 3" \
-  src --include="*.prefab" --include="*.unity" --include="*.asset" \
+  Assets Packages --include="*.prefab" --include="*.unity" --include="*.asset" \
   | grep -o "guid: [a-f0-9]\{32\}" | grep -o "[a-f0-9]\{32\}" \
   | sort -u > /tmp/script_guids.txt
 
 # 2. Collect all known .cs.meta GUIDs (local assets + packages + UPM cache)
-grep -rh "^guid:" src Packages Library/PackageCache \
+grep -rh "^guid:" Assets Packages Library/PackageCache \
   --include="*.cs.meta" 2>/dev/null \
   | grep -o "[a-f0-9]\{32\}" | sort -u > /tmp/existing_cs_guids.txt
 
@@ -142,7 +142,7 @@ for cls in sorted(old):
 ```bash
 while IFS=$'\t' read -r class old_guid new_guid; do
     echo "=== $class: $old_guid → $new_guid ==="
-    grep -rl "$old_guid" src \
+    grep -rl "$old_guid" Assets Packages \
       --include="*.prefab" --include="*.unity" --include="*.asset" \
       | xargs sed -i '' "s/$old_guid/$new_guid/g"
 done < /tmp/guid_map.tsv
