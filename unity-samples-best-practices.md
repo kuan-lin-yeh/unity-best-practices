@@ -1,16 +1,10 @@
 # Unity package samples — authoring best practices
 
 Unity's own published guidance for including **samples** in a Unity Package Manager (UPM)
-package. It exists so skills, depth docs, and AI sample-generation can cite one place instead
-of re-deriving the rules. Applies to every UPM package this repo ships
-(`com.coresdk.redux`, `com.coresdk.redux-thunk`, …) when adding or revising a sample.
+package.
 
-This doc holds **Unity-official guidance only**. The project's own sample conventions —
-one asmdef per sample, committing `.meta` files, the IMGUI-driver / shared-RPG-vocabulary
-style, the sample-compile rot gate, and the per-sample README structure — are out of scope
-here; see [§6](#6-what-this-doc-does-not-cover) for the cross-links. For where `Samples~/`
-sits in the wider package and asset layout, see
-[`unity-project-structure.md`](unity-project-structure.md) §1, §4, §8.
+This doc holds **Unity-official guidance only**. For where `Samples~/` sits in the wider package
+and asset layout, see [`unity-project-structure.md`](unity-project-structure.md) §1 and §4.
 
 > Quotes below are reproduced from the linked official pages and attributed to their source.
 > They were fetched and verified against the live pages on 2026-06-15. Deep doc URLs drift —
@@ -42,8 +36,7 @@ from the same page:
 
 So the folder is named `Samples` while you author the package with the *Create package*
 workflow, and becomes `Samples~` once the package is exported or installed from a registry.
-(For this repo's `Samples~/` folder convention, see
-[`unity-project-structure.md`](unity-project-structure.md) §1.)
+(See [`unity-project-structure.md`](unity-project-structure.md) §1 for reserved folder names.)
 
 ## 2. Register each sample in the `samples` manifest field
 
@@ -109,8 +102,7 @@ folder on disk (for example a package installed from a registry or Git). **Rule 
 under the *Create package* workflow, author with the un-tilde'd `Samples/<sub>` path and let
 Unity handle the rename; use the `Samples~/<sub>` form only when the package source you are
 editing already has the tilde'd folder. Either way, do **not** rewrite a working `path` just
-to chase the export-time rename. For this repo's `Samples~/` folder convention, see
-[`unity-project-structure.md`](unity-project-structure.md) §1.
+to chase the export-time rename.
 
 ## 4. Where the samples folder sits in the package layout
 
@@ -120,8 +112,8 @@ code and documentation folders — i.e. `Runtime/`, `Editor/`, `Tests/`, `Docume
 `CHANGELOG` / license files at the top (per "Package layout",
 <https://docs.unity3d.com/Manual/cus-layout.html>). As with `Samples~`, the `Documentation~`
 folder takes the tilde in distributed packages and is created without it by the *Create
-package* workflow. The full layout, reserved-folder rules, and this repo's per-module shape
-are documented in [`unity-project-structure.md`](unity-project-structure.md) §1 and §4.
+package* workflow. The full generic package layout and reserved-folder rules are documented in
+[`unity-project-structure.md`](unity-project-structure.md) §1 and §4.
 
 ## 5. Import behaviour
 
@@ -135,23 +127,11 @@ Samples are imported on demand, one at a time. From "Creating samples for packag
 
 So each sample is imported independently, as a copy of its own subfolder placed under the
 project's `Assets` folder. Unity's guidance documents this mechanism; it does not prescribe
-how a sample must be structured beyond it. The design expectations this repo places on a
-sample that follow from the copy-on-import model — that each is **self-contained** (no
-dependency on a sibling sample or package-internal test code, since only the selected
-subfolder is copied) and **runnable immediately after import** — are project conventions,
-not Unity-official requirements; see [§6](#6-what-this-doc-does-not-cover).
+how a sample must be structured beyond it.
 
-## 6. What this doc does not cover
+## 6. Related references
 
-The following are **project conventions**, not Unity-official guidance, and live elsewhere so
-this doc stays a clean external reference (per [doc-accuracy.md §8](https://github.com/kuan-lin-yeh/ai-docs-best-practices/blob/main/doc-accuracy.md)):
-
-- Package and asset layout, reserved folders, `Samples~/` placement, asmdef boundary rules →
+- Generic package and asset layout, reserved folders, `Samples~/` placement, asmdef boundary rules →
   [`unity-project-structure.md`](unity-project-structure.md).
-- The self-contained / runnable-on-import design expectations, one assembly definition per
-  sample, committing `.meta` files for every sample asset, the IMGUI-driver style, shared RPG
-  vocabulary, the per-sample README structure, and the sample-compile rot gate → the
-  core-package samples design spec under `docs/superpowers/specs/` (the current design record
-  for this repo's first sample set).
 - GUID preservation when moving sample scripts referenced by scenes/prefabs →
   [`unity-script-guid-migration.md`](unity-script-guid-migration.md).

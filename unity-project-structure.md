@@ -247,7 +247,3 @@ Unity advises keeping project-owned assets separate from third-party imports (pa
 | `Resources/` for large or mostly-cold assets | Build-size bloat + startup cost. | Community (§9) |
 | Mid-production reorganisation | Rename churn breaks references and stalls the team. | [timdhoffmann/unity-project-style-guide](https://github.com/timdhoffmann/unity-project-style-guide) (§6) |
 
----
-
-## Project layout lives separately
-
