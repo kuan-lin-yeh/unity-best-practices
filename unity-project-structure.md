@@ -251,4 +251,3 @@ Unity advises keeping project-owned assets separate from third-party imports (pa
 
 ## Project layout lives separately
 
-How **redux-unity** structures its `src/CoreSDK.Redux.*/` UPM packages, dual `.csproj`/UPM layout, `csc.rsp` (`REDUX_UNITY_DEPLOY`), source-generator analyzer DLLs, and test assemblies lives in [`unity-project-structure.md`](unity-project-structure.md).
